@@ -1,11 +1,23 @@
 services:
-  app:
+  php:
     build:
       context: ./docker/php
     volumes:
       - ./:/var/www
     ports:
       - "9000:9000"
+    networks:
+      - app-network
+  nginx:
+    image: nginx:alpine
+    tty: true
+    ports:
+      - "80:80"
+    volumes:
+      - /.:/var/www
+      - ./docker/nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - app-network
   db:
     image: mysql:5.7
     volumes:
@@ -27,3 +39,6 @@ services:
       MYSQL_ROOT_PASSWORD: root
 volumes:
   dbdata:
+networks:
+    app-network:
+        driver: bridge
