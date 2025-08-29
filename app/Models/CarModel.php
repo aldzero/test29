@@ -24,6 +24,12 @@ class CarModel extends Model
         'brand_id'
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at',
+        'brand_id'
+    ];
+
     public function brand(): BelongsTo
     {
         return $this->belongsTo(CarBrand::class, 'brand_id');

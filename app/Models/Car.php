@@ -31,6 +31,14 @@ class Car extends Model
         'color'
     ];
 
+    protected $hidden = [
+        'user_id',
+        'brand_id',
+        'user_id',
+        'created_at',
+        'updated_at'
+    ];
+
     public function brand(): BelongsTo
     {
         return $this->belongsTo(CarBrand::class, 'brand_id');
@@ -38,6 +46,6 @@ class Car extends Model
 
     public function model(): BelongsTo
     {
-        return $this->belongsTo(CarBrand::class, 'model_id');
+        return $this->belongsTo(CarModel::class, 'model_id');
     }
 }

@@ -21,6 +21,11 @@ class CarBrand extends Model
         'name'
     ];
 
+    protected $hidden = [
+        'created_at',
+        'updated_at'
+    ];
+
     public function cars(): HasMany
     {
         return $this->hasMany(Car::class);

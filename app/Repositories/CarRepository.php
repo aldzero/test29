@@ -14,7 +14,7 @@ class CarRepository extends BaseRepository
 
     public function getAllByUser(int $userId): array
     {
-        return $this->queryBuilder->where('user_id', $userId)->get()->all();
+        return $this->queryBuilder->where('user_id', $userId)->with('brand')->with('model')->get()->all();
     }
 
     public function updateForUserId(int $userId, int $id, array $data): int
