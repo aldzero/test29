@@ -28,7 +28,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: laravel
-
+    networks:
+        - app-network
   phpmyadmin:
     image: phpmyadmin/phpmyadmin
     restart: always
